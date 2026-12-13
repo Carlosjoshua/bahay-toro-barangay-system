@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barangay Bahay Toro E-Services</title>
+  <style>
+    /* =====================================================================
+       CLEAN STUDENT-STYLE CSS (Plain HTML5/CSS, No External Dependencies)
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f3f4f6;
+      color: #1f2937;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Simple Minimal Top Header */
+    .top-header {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border-bottom: 3px solid #f59e0b;
+      padding: 12px 20px;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .seal-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: #1e3a8a;
+      border: 2px solid #f59e0b;
+      font-weight: bold;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #dbeafe;
+    }
+
+    /* Compact Role Switcher */
+    .role-switcher {
+      display: flex;
+      gap: 6px;
+    }
+
+    .role-btn {
+      background-color: #1e40af;
+      color: #e0e7ff;
+      border: 1px solid #3b82f6;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .role-btn:hover {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .role-btn.active {
+      background-color: #ffffff;
+      color: #1e3a8a;
+      border-color: #ffffff;
+      font-weight: bold;
+    }
+
+    /* Secondary Tab Bar */
+    .tab-bar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #d1d5db;
+      padding: 0 20px;
+    }
+
+    .tab-bar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #4b5563;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover {
+      color: #1e3a8a;
+      background-color: #f9fafb;
+    }
+
+    .tab-btn.active {
+      color: #1e3a8a;
+      border-bottom-color: #1e3a8a;
+    }
+
+    .session-label {
+      font-size: 12px;
+      color: #4b5563;
+      padding: 8px 0;
+    }
+
+    /* Layout Containers */
+    .container {
+      max-width: 1080px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #1e3a8a;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Simple White Home Banner */
+    .home-banner {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      padding: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .home-banner h1 {
+      font-size: 20px;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .home-banner p {
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-left: 4px solid #1e3a8a;
+      border-radius: 5px;
+      padding: 14px;
+    }
+
+    .stat-card.green {
+      border-left-color: #15803d;
+    }
+
+    .stat-card.amber {
+      border-left-color: #d97706;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #6b7280;
+      font-weight: bold;
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: bold;
+      color: #111827;
+      margin-top: 2px;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: inherit;
+      background-color: #ffffff;
+    }
+
+    input[readonly] {
+      background-color: #f3f4f6;
+      color: #4b5563;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #1e3a8a;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #1e40af;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #374151;
+      border-color: #9ca3af;
+    }
+
+    .btn-secondary:hover {
+      background-color: #f3f4f6;
+    }
+
+    .btn-success {
+      background-color: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 12px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background-color: #f9fafb;
+      font-weight: bold;
+      color: #374151;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: bold;
+      border-radius: 3px;
+    }
+
+    .badge-pending {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .badge-ready {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .badge-info {
+      background-color: #e0f2fe;
+      color: #075985;
+      border: 1px solid #7dd3fc;
+    }
+
+    .badge-rejected {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    /* Progress Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .step {
+      border: 1px solid #d1d5db;
+      background-color: #f9fafb;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .step.active {
+      border-color: #1e3a8a;
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      font-weight: bold;
+    }
+
+    .step.done {
+      border-color: #15803d;
+      background-color: #dcfce7;
+      color: #166534;
+      font-weight: bold;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 24, 39, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background-color: #ffffff;
+      border: 1px solid #9ca3af;
+      border-radius: 5px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .cert-sheet {
+      border: 2px solid #374151;
+      padding: 18px;
+      margin: 10px 0;
+      font-family: "Times New Roman", Times, serif;
+      background-color: #ffffff;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background-color: #1f2937;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      border-left: 4px solid #f59e0b;
+      z-index: 200;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280;
+      padding: 16px;
+      border-top: 1px solid #d1d5db;
+      background-color: #ffffff;
+      margin-top: 32px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MINIMAL TOP HEADER -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="seal-circle">BT</div>
+        <div>
+          <div class="brand-name">Barangay Bahay Toro</div>
+          <div class="brand-sub">District 1, Quezon City</div>
+        </div>
+      </div>
+
+      <div class="role-switcher">
+        <button id="nav-home" class="role-btn active" onclick="switchRole('home')">Home</button>
+        <button id="nav-resident" class="role-btn" onclick="switchRole('resident')">Resident</button>
+        <button id="nav-staff" class="role-btn" onclick="switchRole('staff')">Staff</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       SCREEN 1: HOME / LOGIN SCREEN
+       ===================================================================== -->
+  <div id="screen-home">
+    <div class="container">
+      <!-- Simple White Home Banner -->
+      <div class="home-banner">
+        <div>
+          <h1>Barangay Bahay Toro E-Services</h1>
+          <p>Online document requests, status tracking, and community records for District 1, Quezon City.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button class="btn btn-primary" onclick="switchRole('resident')">Login as Resident</button>
+          <button class="btn btn-secondary" onclick="switchRole('staff')">Login as Staff</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Clean Login Card -->
+        <div class="card">
+          <div class="card-title">Account Sign In</div>
+          <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="login-role">Select Role</label>
+              <select id="login-role" onchange="syncLoginId()">
+                <option value="resident">Resident — Juan Dela Cruz</option>
+                <option value="staff">Barangay Staff — Sec. Teresa Ramos</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="login-id">ID Number</label>
+              <input type="text" id="login-id" value="BT-RES-2026-104" required />
+            </div>
+            <div class="form-group">
+              <label for="login-pass">Password</label>
+              <input type="password" id="login-pass" value="sample123" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+          </form>
+        </div>
+
+        <!-- Services & Areas Reference Card -->
+        <div class="card">
+          <div class="card-title">
+            <span>Services &amp; Covered Areas</span>
+            <button class="btn btn-secondary btn-sm" onclick="openModal('modal-checklist')">Checklist</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Fee</th>
+                <th>Release</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Barangay Clearance</td>
+                <td>PHP 50.00</td>
+                <td>Same Day</td>
+              </tr>
+              <tr>
+                <td>Certificate of Indigency</td>
+                <td>Free</td>
+                <td>Same Day</td>
+              </tr>
+              <tr>
+                <td>Certificate of Residency</td>
+                <td>PHP 50.00</td>
+                <td>Same Day</td>
+              </tr>
+              <tr>
+                <td>Business Clearance</td>
+                <td>PHP 250.00</td>
+                <td>1–2 Days</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top: 10px; font-size: 12px; color: #4b5563;">
+            <strong>Covered Areas:</strong> Area 1 (Road 20), Area 2 (Pugad Lawin Drive), Area 3 (Seminary Road), Area 4 (Shorthorn St. / Congressional Ave. Ext.).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCREEN 2: RESIDENT PORTAL
+       ===================================================================== -->
+  <div id="screen-resident" class="hidden">
+    <nav class="tab-bar">
+      <div class="tab-bar-inner">
+        <div class="tabs">
+          <button id="res-tab-dashboard" class="tab-btn active" onclick="switchResTab('dashboard')">Dashboard</button>
+          <button id="res-tab-request" class="tab-btn" onclick="switchResTab('request')">Request Form</button>
+          <button id="res-tab-track" class="tab-btn" onclick="switchResTab('track')">Track &amp; Blotter</button>
+          <button class="tab-btn" onclick="openModal('modal-checklist')">Checklist</button>
+        </div>
+        <div class="session-label">
+          Resident: <strong>Juan Dela Cruz</strong> (Area 1, Road 20)
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- RESIDENT TAB 1: DASHBOARD -->
+      <section id="res-view-dashboard">
+        <div class="grid-3">
+          <div class="stat-card amber">
+            <div class="stat-label">Pending Requests</div>
+            <div class="stat-num" id="res-count-pending">1</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-label">Ready for Pickup</div>
+            <div class="stat-num" id="res-count-ready">1</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active Blotters</div>
+            <div class="stat-num" id="res-count-blotter">1</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>My Recent Requests</span>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn btn-primary btn-sm" onclick="switchResTab('request')">+ Request Document</button>
+                <button class="btn btn-secondary btn-sm" onclick="switchResTab('track')">Track All</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reference No.</th>
+                    <th>Document</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="res-recent-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Barangay Bulletin</div>
+            <div id="res-bulletin-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESIDENT TAB 2: REQUEST FORM -->
+      <section id="res-view-request" class="hidden">
+        <div class="card" style="max-width: 720px;">
+          <div class="card-title">Document Request Form</div>
+          <form onsubmit="submitDocRequest(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="req-type">Document Type *</label>
+                <select id="req-type" onchange="updateFeeField()">
+                  <option value="Barangay Clearance" data-fee="PHP 50.00">Barangay Clearance (PHP 50.00)</option>
+                  <option value="Certificate of Indigency" data-fee="Free">Certificate of Indigency (Free)</option>
+                  <option value="Certificate of Residency" data-fee="PHP 50.00">Certificate of Residency (PHP 50.00)</option>
+                  <option value="Business Clearance" data-fee="PHP 250.00">Business Clearance (PHP 250.00)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="req-fee">Fee</label>
+                <input type="text" id="req-fee" value="PHP 50.00" readonly />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="req-fullname">Full Name *</label>
+                <input type="text" id="req-fullname" value="Juan Dela Cruz" required />
+              </div>
+              <div class="form-group">
+                <label for="req-area">Area / Zone *</label>
+                <select id="req-area">
+                  <option value="Area 1 — Road 20">Area 1 — Road 20</option>
+                  <option value="Area 2 — Pugad Lawin Drive">Area 2 — Pugad Lawin Drive</option>
+                  <option value="Area 3 — Seminary Road">Area 3 — Seminary Road</option>
+                  <option value="Area 4 — Shorthorn St.">Area 4 — Shorthorn St.</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="req-address">Street / House Address *</label>
+              <input type="text" id="req-address" value="142 Road 20, Brgy. Bahay Toro, Quezon City" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="req-purpose">Purpose *</label>
+                <input type="text" id="req-purpose" value="Local Employment" required />
+              </div>
+              <div class="form-group">
+                <label for="req-upload">Valid ID Upload (Simulated)</label>
+                <input type="file" id="req-upload" />
+              </div>
+            </div>
+
+            <div style="margin-top: 12px; display: flex; gap: 8px;">
+              <button type="submit" class="btn btn-primary">Submit Request</button>
+              <button type="button" class="btn btn-secondary" onclick="switchResTab('dashboard')">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- RESIDENT TAB 3: TRACK & BLOTTER -->
+      <section id="res-view-track" class="hidden">
+        <!-- Step-by-Step Progress Card -->
+        <div class="card" id="res-progress-box"></div>
+
+        <!-- Searchable Tracker Table -->
+        <div class="card">
+          <div class="card-title">
+            <span>Request Status Tracker</span>
+            <input type="text" id="res-search-input" oninput="renderResTracker()" placeholder="Search Ref No. or Document..." style="max-width: 240px;" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reference No.</th>
+                  <th>Document Type</th>
+                  <th>Purpose</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Select</th>
+                </tr>
+              </thead>
+              <tbody id="res-tracker-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Incident / Blotter Report Section -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">File Incident / Blotter Report</div>
+            <form onsubmit="submitBlotter(event)">
+              <div class="form-group">
+                <label for="blt-resp">Respondent / Involved Party *</label>
+                <input type="text" id="blt-resp" placeholder="e.g., Lot 12 Neighbor / Unidentified" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="blt-loc">Street / Location *</label>
+                  <input type="text" id="blt-loc" placeholder="e.g., Shorthorn St. cor. Road 20" required />
+                </div>
+                <div class="form-group">
+                  <label for="blt-date">Incident Date *</label>
+                  <input type="date" id="blt-date" value="2026-12-13" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="blt-desc">Incident Description *</label>
+                <textarea id="blt-desc" rows="2" placeholder="Describe the incident..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Submit Blotter</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title">My Blotter Reports</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Case No.</th>
+                    <th>Location</th>
+                    <th>Mediation Schedule</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="res-blotter-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCREEN 3: BARANGAY STAFF ADMIN PORTAL
+       ===================================================================== -->
+  <div id="screen-staff" class="hidden">
+    <nav class="tab-bar">
+      <div class="tab-bar-inner">
+        <div class="tabs">
+          <button id="staff-tab-queue" class="tab-btn active" onclick="switchStaffTab('queue')">Dashboard</button>
+          <button id="staff-tab-registry" class="tab-btn" onclick="switchStaffTab('registry')">Residents &amp; Lupon</button>
+          <button class="tab-btn" onclick="openModal('modal-checklist')">Checklist</button>
+        </div>
+        <div class="session-label">
+          Staff: <strong>Sec. Teresa Ramos</strong> (Barangay Secretary)
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- STAFF TAB 1: OVERVIEW & DOCUMENT QUEUE -->
+      <section id="staff-view-queue">
+        <div class="grid-3">
+          <div class="stat-card amber">
+            <div class="stat-label">Pending Approval</div>
+            <div class="stat-num" id="staff-count-pending">2</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-label">Ready for Pickup</div>
+            <div class="stat-num" id="staff-count-ready">2</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Registered Residents</div>
+            <div class="stat-num" id="staff-count-res">5</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Incoming Document Requests Queue</span>
+            <select id="staff-filter-status" onchange="renderStaffQueue()" style="max-width: 180px;">
+              <option value="ALL">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Ready for Pickup">Ready for Pickup</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ref No.</th>
+                  <th>Resident</th>
+                  <th>Document</th>
+                  <th>Purpose</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staff-queue-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAFF TAB 2: RESIDENT REGISTRY, LUPON MEDIATION & BULLETIN -->
+      <section id="staff-view-registry" class="hidden">
+        <!-- Resident Registry -->
+        <div class="card">
+          <div class="card-title">
+            <span>Barangay Bahay Toro Resident Registry</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <input type="text" id="staff-res-filter" oninput="renderStaffResidents()" placeholder="Search resident..." style="max-width: 200px;" />
+              <button class="btn btn-primary btn-sm" onclick="openModal('modal-add-resident')">+ Add Resident</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Resident ID</th>
+                  <th>Full Name</th>
+                  <th>Area</th>
+                  <th>Address</th>
+                  <th>Sector</th>
+                </tr>
+              </thead>
+              <tbody id="staff-res-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Lupon Mediation Schedule -->
+        <div class="card">
+          <div class="card-title">Lupon Mediation Schedule</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Case No.</th>
+                  <th>Complainant</th>
+                  <th>Respondent</th>
+                  <th>Location</th>
+                  <th>Schedule</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="staff-lupon-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Post Announcement to Resident Bulletin -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Post New Announcement</div>
+            <form onsubmit="addAnnouncement(event)">
+              <div class="form-group">
+                <label for="ann-title">Title *</label>
+                <input type="text" id="ann-title" placeholder="e.g., Road 20 Clean-Up Drive" required />
+              </div>
+              <div class="form-group">
+                <label for="ann-date">Date / Schedule *</label>
+                <input type="text" id="ann-date" value="December 20, 2026" required />
+              </div>
+              <div class="form-group">
+                <label for="ann-details">Details *</label>
+                <textarea id="ann-details" rows="2" placeholder="Enter advisory details..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Post to Bulletin</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Published Announcements</div>
+            <div id="staff-bulletin-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODALS
+       ===================================================================== -->
+
+  <!-- MODAL 1: REQUEST CONFIRMATION MODAL -->
+  <div id="modal-confirm" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Request Submitted</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('modal-confirm')">Close</button>
+      </div>
+      <p style="margin-bottom: 12px; color: #374151;">
+        Your request has been recorded. Save your Reference Number below to track your application.
+      </p>
+      <table>
+        <tbody>
+          <tr>
+            <th>Reference Number</th>
+            <td id="conf-ref" style="font-weight: bold; color: #1e3a8a;">BT-2026-105</td>
+          </tr>
+          <tr>
+            <th>Document Type</th>
+            <td id="conf-doc">Barangay Clearance</td>
+          </tr>
+          <tr>
+            <th>Applicant</th>
+            <td id="conf-name">Juan Dela Cruz</td>
+          </tr>
+          <tr>
+            <th>Address</th>
+            <td id="conf-addr">142 Road 20, Brgy. Bahay Toro</td>
+          </tr>
+          <tr>
+            <th>Purpose</th>
+            <td id="conf-purpose">Local Employment</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="btn btn-secondary" onclick="closeModal('modal-confirm')">Close</button>
+        <button class="btn btn-primary" onclick="goToTrackFromModal()">Track Status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: INSPECT & PREVIEW BARANGAY CLEARANCE MODAL -->
+  <div id="modal-preview" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="prev-modal-title">Inspect &amp; Preview Certificate</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('modal-preview')">Close</button>
+      </div>
+
+      <div class="cert-sheet">
+        <div style="text-align: center; border-bottom: 1px solid #374151; padding-bottom: 8px; margin-bottom: 12px;">
+          <div style="font-size: 11px;">Republic of the Philippines</div>
+          <div style="font-size: 12px; font-weight: bold;">QUEZON CITY • DISTRICT 1</div>
+          <div style="font-size: 15px; font-weight: bold;">BARANGAY BAHAY TORO</div>
+        </div>
+        <h4 id="cert-heading" style="text-align: center; text-decoration: underline; margin-bottom: 10px;">BARANGAY CLEARANCE</h4>
+        <p id="cert-text" style="font-size: 13px; text-align: justify; line-height: 1.6;"></p>
+        <div style="margin-top: 20px; display: flex; justify-content: space-between; font-size: 12px;">
+          <div>
+            <div>Ref No.: <strong id="cert-ref"></strong></div>
+            <div>Date: December 13, 2026</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-weight: bold; text-decoration: underline;">HON. RICARDO M. GOMEZ</div>
+            <div>Punong Barangay (Fictional)</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px;">
+        <button class="btn btn-danger btn-sm" onclick="setRequestStatus(activePreviewRef, 'Rejected'); closeModal('modal-preview');">Reject</button>
+        <button class="btn btn-success btn-sm" onclick="setRequestStatus(activePreviewRef, 'Ready for Pickup'); closeModal('modal-preview');">Approve (Ready for Pickup)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ADD RESIDENT MODAL -->
+  <div id="modal-add-resident" class="modal-overlay hidden">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-head">
+        <h3>Add New Resident</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('modal-add-resident')">Close</button>
+      </div>
+      <form onsubmit="saveNewResident(event)">
+        <div class="form-group">
+          <label for="add-res-name">Full Name *</label>
+          <input type="text" id="add-res-name" placeholder="e.g., Marco Santos" required />
+        </div>
+        <div class="form-group">
+          <label for="add-res-area">Area *</label>
+          <select id="add-res-area">
+            <option value="Area 1">Area 1 (Road 20)</option>
+            <option value="Area 2">Area 2 (Pugad Lawin Drive)</option>
+            <option value="Area 3">Area 3 (Seminary Road)</option>
+            <option value="Area 4">Area 4 (Shorthorn St.)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="add-res-addr">Street Address *</label>
+          <input type="text" id="add-res-addr" placeholder="e.g., 54 Congressional Ave. Ext., Bahay Toro" required />
+        </div>
+        <div class="form-group">
+          <label for="add-res-sector">Sector *</label>
+          <select id="add-res-sector">
+            <option value="Registered Voter">Registered Voter</option>
+            <option value="Senior Citizen">Senior Citizen</option>
+            <option value="PWD">PWD</option>
+          </select>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-resident')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Resident</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: PROPOSAL CHECKLIST MODAL -->
+  <div id="modal-checklist" class="modal-overlay hidden">
+    <div class="modal-box" style="max-width: 720px;">
+      <div class="modal-head">
+        <h3>Proposal Requirements Checklist</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('modal-checklist')">Close</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Functional Requirement</th>
+              <th>Screen / Section</th>
+              <th>Jump</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>FR-01</strong></td>
+              <td>User Login &amp; Role Selection</td>
+              <td>Home Screen</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="jumpScreen('home')">Open</button></td>
+            </tr>
+            <tr>
+              <td><strong>FR-02</strong></td>
+              <td>Resident Summary &amp; Bulletin</td>
+              <td>Resident → Dashboard</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="jumpScreen('resident', 'dashboard')">Open</button></td>
+            </tr>
+            <tr>
+              <td><strong>FR-03</strong></td>
+              <td>Online Document Request &amp; Confirmation</td>
+              <td>Resident → Request Form</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="jumpScreen('resident', 'request')">Open</button></td>
+            </tr>
+            <tr>
+              <td><strong>FR-04</strong></td>
+              <td>Document Status Tracker</td>
+              <td>Resident → Track &amp; Blotter</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="jumpScreen('resident', 'track')">Open</button></td>
+            </tr>
+            <tr>
+              <td><strong>FR-05</strong></td>
+              <td>Online Incident / Blotter Reporting</td>
+              <td>Resident → Track &amp; Blotter</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="jumpScreen('resident', 'track')">Open</button></td>
+            </tr>
+            <tr>
+              <td><strong>FR-06</strong></td>
+              <td>Staff Queue, Approval &amp; Certificate Preview</td>
+              <td>Staff → Dashboard</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="jumpScreen('staff', 'queue')">Open</button></td>
+            </tr>
+            <tr>
+              <td><strong>FR-07</strong></td>
+              <td>Resident Registry &amp; Add Resident</td>
+              <td>Staff → Residents &amp; Lupon</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="jumpScreen('staff', 'registry')">Open</button></td>
+            </tr>
+            <tr>
+              <td><strong>FR-08</strong></td>
+              <td>Lupon Mediation &amp; Bulletin Posting</td>
+              <td>Staff → Residents &amp; Lupon</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="jumpScreen('staff', 'registry')">Open</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <label for="readme-md">README.md Checklist Markdown:</label>
+        <textarea id="readme-md" rows="6" readonly style="font-family: monospace; font-size: 12px;">## Functional Requirements Checklist — Barangay Bahay Toro E-Services
+- [x] FR-01: User Login & Role Selection -> Home Screen
+- [x] FR-02: Resident Summary & Bulletin -> Resident > Dashboard
+- [x] FR-03: Document Request Form & Confirmation -> Resident > Request Form
+- [x] FR-04: Request Status Tracker -> Resident > Track & Blotter
+- [x] FR-05: Online Blotter Reporting -> Resident > Track & Blotter
+- [x] FR-06: Staff Queue, Approval & Certificate Preview -> Staff > Dashboard
+- [x] FR-07: Resident Registry -> Staff > Residents & Lupon
+- [x] FR-08: Lupon Mediation & Bulletin Posting -> Staff > Residents & Lupon</textarea>
+        <button class="btn btn-primary btn-sm" style="margin-top: 8px;" onclick="copyReadme()">Copy README Markdown</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    Barangay Bahay Toro, District 1, Quezon City — UI Prototype (Fictional Sample Data Only)
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT: SHARED STATE & INTERACTIVE FLOWS
+       ===================================================================== -->
+  <script>
+    // Fictional Sample Records for Barangay Bahay Toro, Quezon City
+    let requests = [
+      {
+        ref: "BT-2026-104",
+        resident: "Juan Dela Cruz",
+        address: "142 Road 20, Area 1, Brgy. Bahay Toro, Quezon City",
+        docType: "Barangay Clearance",
+        purpose: "Local Employment",
+        date: "Dec 13, 2026",
+        status: "Pending"
+      },
+      {
+        ref: "BT-2026-098",
+        resident: "Juan Dela Cruz",
+        address: "142 Road 20, Area 1, Brgy. Bahay Toro, Quezon City",
+        docType: "Certificate of Residency",
+        purpose: "Postal ID Application",
+        date: "Dec 09, 2026",
+        status: "Ready for Pickup"
+      },
+      {
+        ref: "BT-2026-101",
+        resident: "Elena Bautista",
+        address: "Blk 4 Lot 9, Pugad Lawin Drive, Area 2, Brgy. Bahay Toro",
+        docType: "Certificate of Indigency",
+        purpose: "Medical Assistance",
+        date: "Dec 11, 2026",
+        status: "Pending"
+      },
+      {
+        ref: "BT-2026-092",
+        resident: "Pedro Reyes",
+        address: "88 Shorthorn St., Area 4, Brgy. Bahay Toro, Quezon City",
+        docType: "Business Clearance",
+        purpose: "Sari-Sari Store Permit",
+        date: "Dec 06, 2026",
+        status: "Ready for Pickup"
+      }
+    ];
+
+    let residentList = [
+      { id: "BT-RES-104", name: "Juan Dela Cruz", area: "Area 1", address: "142 Road 20, Brgy. Bahay Toro", sector: "Registered Voter" },
+      { id: "BT-RES-112", name: "Elena Bautista", area: "Area 2", address: "Blk 4 Lot 9, Pugad Lawin Drive", sector: "Registered Voter" },
+      { id: "BT-RES-119", name: "Roberto Mendoza", area: "Area 3", address: "25 Seminary Road, Brgy. Bahay Toro", sector: "Senior Citizen" },
+      { id: "BT-RES-125", name: "Pedro Reyes", area: "Area 4", address: "88 Shorthorn St., Brgy. Bahay Toro", sector: "Registered Voter" },
+      { id: "BT-RES-131", name: "Clarissa Villanueva", area: "Area 4", address: "19 Congressional Ave. Ext.", sector: "PWD" }
+    ];
+
+    let blotters = [
+      {
+        caseNo: "BLT-2026-014",
+        complainant: "Juan Dela Cruz",
+        respondent: "Lot 12 Delivery Van",
+        location: "Road 20 cor. Shorthorn St.",
+        schedule: "Dec 17, 2026 - 10:00 AM",
+        status: "Scheduled"
+      },
+      {
+        caseNo: "BLT-2026-016",
+        complainant: "Elena Bautista",
+        respondent: "Unit B Tenant",
+        location: "Pugad Lawin Drive, Area 2",
+        schedule: "Dec 19, 2026 - 2:00 PM",
+        status: "Scheduled"
+      }
+    ];
+
+    let announcements = [
+      {
+        title: "Free Medical & Dental Check-Up",
+        date: "December 19, 2026 • 8:00 AM",
+        details: "Barangay Bahay Toro Covered Court, Road 20. Bring valid Barangay ID."
+      },
+      {
+        title: "Senior Citizen & PWD Cash Assistance Payout",
+        date: "December 21, 2026 • 9:00 AM",
+        details: "Barangay Multi-Purpose Hall. Bring original OSCA or PWD ID."
+      }
+    ];
+
+    let trackedRef = "BT-2026-104";
+    let activePreviewRef = null;
+
+    // Role Navigation
+    function switchRole(role) {
+      ["home", "resident", "staff"].forEach((r) => {
+        document.getElementById("screen-" + r).classList.add("hidden");
+        document.getElementById("nav-" + r).classList.remove("active");
+      });
+      document.getElementById("screen-" + role).classList.remove("hidden");
+      document.getElementById("nav-" + role).classList.add("active");
+      renderAll();
+      window.scrollTo(0, 0);
+    }
+
+    function syncLoginId() {
+      const role = document.getElementById("login-role").value;
+      document.getElementById("login-id").value =
+        role === "resident" ? "BT-RES-2026-104" : "BT-STF-2026-002";
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const role = document.getElementById("login-role").value;
+      switchRole(role);
+      showToast("Logged in as " + (role === "resident" ? "Resident" : "Staff") + ".");
+    }
+
+    function switchResTab(tab) {
+      ["dashboard", "request", "track"].forEach((t) => {
+        document.getElementById("res-view-" + t).classList.add("hidden");
+        document.getElementById("res-tab-" + t).classList.remove("active");
+      });
+      document.getElementById("res-view-" + tab).classList.remove("hidden");
+      document.getElementById("res-tab-" + tab).classList.add("active");
+      renderAll();
+    }
+
+    function switchStaffTab(tab) {
+      ["queue", "registry"].forEach((t) => {
+        document.getElementById("staff-view-" + t).classList.add("hidden");
+        document.getElementById("staff-tab-" + t).classList.remove("active");
+      });
+      document.getElementById("staff-view-" + tab).classList.remove("hidden");
+      document.getElementById("staff-tab-" + tab).classList.add("active");
+      renderAll();
+    }
+
+    // Request Form Logic
+    function updateFeeField() {
+      const sel = document.getElementById("req-type");
+      document.getElementById("req-fee").value = sel.options[sel.selectedIndex].getAttribute("data-fee");
+    }
+
+    function submitDocRequest(e) {
+      e.preventDefault();
+      const newRef = "BT-2026-" + Math.floor(105 + Math.random() * 800);
+      const docType = document.getElementById("req-type").value;
+      const resident = document.getElementById("req-fullname").value;
+      const address = document.getElementById("req-address").value;
+      const purpose = document.getElementById("req-purpose").value;
+
+      requests.unshift({
+        ref: newRef,
+        resident: resident,
+        address: address,
+        docType: docType,
+        purpose: purpose,
+        date: "Dec 13, 2026",
+        status: "Pending"
+      });
+
+      trackedRef = newRef;
+
+      document.getElementById("conf-ref").textContent = newRef;
+      document.getElementById("conf-doc").textContent = docType;
+      document.getElementById("conf-name").textContent = resident;
+      document.getElementById("conf-addr").textContent = address;
+      document.getElementById("conf-purpose").textContent = purpose;
+
+      renderAll();
+      openModal("modal-confirm");
+    }
+
+    function goToTrackFromModal() {
+      closeModal("modal-confirm");
+      switchResTab("track");
+    }
+
+    // Badge Helper
+    function badge(status) {
+      if (status === "Ready for Pickup") return '<span class="badge badge-ready">Ready for Pickup</span>';
+      if (status === "Rejected") return '<span class="badge badge-rejected">Rejected</span>';
+      if (status === "Scheduled") return '<span class="badge badge-info">Scheduled</span>';
+      return '<span class="badge badge-pending">' + status + "</span>";
+    }
+
+    // Render Everything
+    function renderAll() {
+      const myReqs = requests.filter((r) => r.resident === "Juan Dela Cruz");
+      const myPending = myReqs.filter((r) => r.status === "Pending").length;
+      const myReady = myReqs.filter((r) => r.status === "Ready for Pickup").length;
+      const myBlotters = blotters.filter((b) => b.complainant === "Juan Dela Cruz");
+
+      document.getElementById("res-count-pending").textContent = myPending;
+      document.getElementById("res-count-ready").textContent = myReady;
+      document.getElementById("res-count-blotter").textContent = myBlotters.length;
+
+      document.getElementById("res-recent-tbody").innerHTML = myReqs
+        .map(
+          (r) => `
+          <tr>
+            <td><strong>${r.ref}</strong></td>
+            <td>${r.docType}</td>
+            <td>${badge(r.status)}</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      const annHtml = announcements
+        .map(
+          (a) => `
+          <div style="padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+            <div style="font-weight: bold; color: #111827;">${a.title}</div>
+            <div style="font-size: 12px; color: #1e3a8a;">${a.date}</div>
+            <div style="font-size: 13px; color: #4b5563;">${a.details}</div>
+          </div>
+        `
+        )
+        .join("");
+      document.getElementById("res-bulletin-list").innerHTML = annHtml;
+      document.getElementById("staff-bulletin-list").innerHTML = annHtml;
+
+      renderResTracker();
+
+      document.getElementById("res-blotter-tbody").innerHTML = myBlotters
+        .map(
+          (b) => `
+          <tr>
+            <td><strong>${b.caseNo}</strong></td>
+            <td>${b.location}</td>
+            <td>${b.schedule}</td>
+            <td>${badge(b.status)}</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      // Staff Stats & Tables
+      document.getElementById("staff-count-pending").textContent = requests.filter((r) => r.status === "Pending").length;
+      document.getElementById("staff-count-ready").textContent = requests.filter((r) => r.status === "Ready for Pickup").length;
+      document.getElementById("staff-count-res").textContent = residentList.length;
+
+      renderStaffQueue();
+      renderStaffResidents();
+
+      document.getElementById("staff-lupon-tbody").innerHTML = blotters
+        .map(
+          (b) => `
+          <tr>
+            <td><strong>${b.caseNo}</strong></td>
+            <td>${b.complainant}</td>
+            <td>${b.respondent}</td>
+            <td>${b.location}</td>
+            <td>${b.schedule}</td>
+            <td>${badge(b.status)}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function renderResTracker() {
+      const myReqs = requests.filter((r) => r.resident === "Juan Dela Cruz");
+      const q = (document.getElementById("res-search-input").value || "").toLowerCase();
+      const filtered = myReqs.filter(
+        (r) => r.ref.toLowerCase().includes(q) || r.docType.toLowerCase().includes(q)
+      );
+
+      const current = myReqs.find((r) => r.ref === trackedRef) || myReqs[0];
+      if (current) {
+        const isReady = current.status === "Ready for Pickup";
+        document.getElementById("res-progress-box").innerHTML = `
+          <div class="card-title">
+            <span>Selected Request: ${current.ref} (${current.docType})</span>
+            ${badge(current.status)}
+          </div>
+          <div class="steps">
+            <div class="step active">1. Submitted (${current.date})</div>
+            <div class="step ${isReady ? "active" : ""}">2. Staff Verification</div>
+            <div class="step ${isReady ? "done" : ""}">3. Ready for Pickup at Hall</div>
+          </div>
+        `;
+      }
+
+      document.getElementById("res-tracker-tbody").innerHTML = filtered
+        .map(
+          (r) => `
+          <tr>
+            <td><strong>${r.ref}</strong></td>
+            <td>${r.docType}</td>
+            <td>${r.purpose}</td>
+            <td>${r.date}</td>
+            <td>${badge(r.status)}</td>
+            <td><button class="btn btn-secondary btn-sm" onclick="trackedRef='${r.ref}'; renderResTracker();">View</button></td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function submitBlotter(e) {
+      e.preventDefault();
+      const caseNo = "BLT-2026-0" + Math.floor(18 + Math.random() * 70);
+      blotters.unshift({
+        caseNo: caseNo,
+        complainant: "Juan Dela Cruz",
+        respondent: document.getElementById("blt-resp").value,
+        location: document.getElementById("blt-loc").value,
+        schedule: "Pending Lupon Schedule",
+        status: "Scheduled"
+      });
+      e.target.reset();
+      document.getElementById("blt-date").value = "2026-12-13";
+      renderAll();
+      showToast("Blotter " + caseNo + " submitted.");
+    }
+
+    // Staff Queue & Actions
+    function renderStaffQueue() {
+      const filter = document.getElementById("staff-filter-status").value;
+      const list = requests.filter((r) => filter === "ALL" || r.status === filter);
+
+      document.getElementById("staff-queue-tbody").innerHTML = list
+        .map(
+          (r) => `
+          <tr>
+            <td><strong>${r.ref}</strong></td>
+            <td>${r.resident}</td>
+            <td>${r.docType}</td>
+            <td>${r.purpose}</td>
+            <td>${badge(r.status)}</td>
+            <td style="display: flex; flex-wrap: wrap; gap: 4px;">
+              <button class="btn btn-secondary btn-sm" onclick="openPreview('${r.ref}')">Inspect / Preview</button>
+              <button class="btn btn-success btn-sm" onclick="setRequestStatus('${r.ref}', 'Ready for Pickup')">Approve</button>
+              <button class="btn btn-danger btn-sm" onclick="setRequestStatus('${r.ref}', 'Rejected')">Reject</button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function setRequestStatus(ref, newStatus) {
+      const item = requests.find((r) => r.ref === ref);
+      if (item) item.status = newStatus;
+      renderAll();
+      showToast("Request " + ref + " updated to " + newStatus + ".");
+    }
+
+    function openPreview(ref) {
+      const item = requests.find((r) => r.ref === ref);
+      if (!item) return;
+      activePreviewRef = ref;
+
+      document.getElementById("prev-modal-title").textContent = "Certificate Preview — " + item.ref;
+      document.getElementById("cert-heading").textContent = item.docType.toUpperCase();
+      document.getElementById("cert-ref").textContent = item.ref;
+      document.getElementById("cert-text").innerHTML = `
+        TO WHOM IT MAY CONCERN:<br/><br/>
+        This is to certify that <strong>${item.resident.toUpperCase()}</strong>, of legal age, Filipino, and a resident of <strong>${item.address}</strong>, is a bonafide resident of Barangay Bahay Toro, District 1, Quezon City.<br/><br/>
+        Issued upon request for <strong>${item.purpose}</strong>.
+      `;
+      openModal("modal-preview");
+    }
+
+    function renderStaffResidents() {
+      const q = (document.getElementById("staff-res-filter").value || "").toLowerCase();
+      const filtered = residentList.filter(
+        (res) =>
+          res.name.toLowerCase().includes(q) ||
+          res.id.toLowerCase().includes(q) ||
+          res.address.toLowerCase().includes(q)
+      );
+
+      document.getElementById("staff-res-tbody").innerHTML = filtered
+        .map(
+          (res) => `
+          <tr>
+            <td><strong>${res.id}</strong></td>
+            <td>${res.name}</td>
+            <td>${res.area}</td>
+            <td>${res.address}</td>
+            <td>${res.sector}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function saveNewResident(e) {
+      e.preventDefault();
+      const id = "BT-RES-" + Math.floor(140 + Math.random() * 800);
+      residentList.unshift({
+        id: id,
+        name: document.getElementById("add-res-name").value,
+        area: document.getElementById("add-res-area").value,
+        address: document.getElementById("add-res-addr").value,
+        sector: document.getElementById("add-res-sector").value
+      });
+      e.target.reset();
+      closeModal("modal-add-resident");
+      renderAll();
+      showToast("Resident " + id + " added.");
+    }
+
+    function addAnnouncement(e) {
+      e.preventDefault();
+      announcements.unshift({
+        title: document.getElementById("ann-title").value,
+        date: document.getElementById("ann-date").value,
+        details: document.getElementById("ann-details").value
+      });
+      e.target.reset();
+      renderAll();
+      showToast("Announcement posted to resident bulletin.");
+    }
+
+    // Modal & Utility Helpers
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function jumpScreen(role, tab) {
+      closeModal("modal-checklist");
+      switchRole(role);
+      if (role === "resident" && tab) switchResTab(tab);
+      if (role === "staff" && tab) switchStaffTab(tab);
+    }
+
+    function copyReadme() {
+      const el = document.getElementById("readme-md");
+      el.select();
+      document.execCommand("copy");
+      showToast("README Markdown copied.");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.add("hidden"), 3000);
+    }
+
+    window.addEventListener("DOMContentLoaded", renderAll);
+  </script>
+</body>
+</html>

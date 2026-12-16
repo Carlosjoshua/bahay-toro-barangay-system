@@ -1,11 +1,16 @@
 # Barangay Bahay Toro E-Services Prototype
 
-**Name:** Olimberio, Carlos Joshua B.  
 **Section:** BSIT-3B  
-
+**Group Members:**  
+* Olimberio, Carlos Joshua B.
+* Odsinada, John Cedric P.
+* Ballovar, Giljohn
+* Lerit, Jeff Ivan B.
+* Berja, Bon Carlo P.
+  
 ## How to Run
 1. Download the repository or clone it to your computer.
-2. Open the `index.html` file in any web browser (Chrome, Edge, or Firefox).
+2. Open the `barangay_bahay_toro_e_services.html` file in any web browser (Chrome, Edge, or Firefox).
 3. Use the top menu (`Home`, `Resident`, `Staff`) to switch between the resident and staff screens.
 
 *Note: UI prototype only. All names, addresses, and records shown are sample data.*
